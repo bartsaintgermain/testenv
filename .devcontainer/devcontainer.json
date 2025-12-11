@@ -1,0 +1,24 @@
+{
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace.suite",
+    "secrets": {
+        "EGGPLANT_ACCEPT_EULA": {
+            "description": "Set to true to agree to the Keysight End-User License Agreement."
+        },
+        "EGGPLANT_ACCEPT_PRIVACY_AGREEMENT": {
+            "description": "Set to true to indicate your acknowledgement of the Keysight Software Privacy Notice."
+        },
+        "EGGPLANT_LICENSE_KEY": {
+            "description": "Your Eggplant license key."
+        }
+    },
+    "forwardPorts": [ 8080 ],
+    "initializeCommand": "echo EPGW_AUTHENTICATION=$(echo -n ${GITHUB_USER}:${GITHUB_TOKEN} | base64) > .devcontainer/.env",
+    "postAttachCommand": "./.devcontainer/post-attach.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [ "keysight-technologies.eggplantteststudio" ]
+        }
+    }
+}
